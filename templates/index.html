@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戲劇系生存指南｜V1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1e7;--panel:#fffdf8;--panel2:#f8f4e9;--gold:#d8ad60;--cream:#292722;--muted:#746f64;--red:#a74440;--line:#e3dac8;--green:#64866e}
+*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:var(--cream);font-family:'Noto Sans TC',sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid #8d6c42;background:linear-gradient(135deg,#a77b42,#74502e);color:#fff5e5;border-radius:9px;padding:10px 15px;font-weight:700;transition:.18s}button:hover{filter:brightness(1.16);transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.ghost{background:#2a2222;border-color:#59453c}.danger{background:#51232b;border-color:#8c4650}.wrap{max-width:1500px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.brand h1{font:800 clamp(23px,3vw,34px) 'Noto Serif TC',serif;letter-spacing:.08em;margin:0;color:#a74440}.brand p{margin:4px 0 0;color:#746f64;font-size:12px;letter-spacing:.16em}
+.pill{border:1px solid #634c3b;border-radius:999px;padding:7px 12px;color:#d9bd8b;font-size:12px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:14px;align-items:start}
+.panel{background:linear-gradient(160deg,#fffefa,#fdfaf2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0005;padding:15px}
+.panel h2{font:700 16px 'Noto Serif TC',serif;color:#e7c68a;margin:0 0 12px;letter-spacing:.08em}
+.player-card{padding:11px;border:1px solid #483a34;border-radius:10px;margin-bottom:8px;background:#f8f4e9;cursor:pointer}.player-card.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #c99c58;background:#f4eadb}
+.player-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}.role{color:#c5a477;font-size:11px}.mini{font-size:12px;color:var(--muted);margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.stat{background:#120f10;border:1px solid #40332e;border-radius:8px;padding:8px}.stat b{display:block;color:#f0d49e;font-size:18px}.stat span{font-size:11px;color:#b7a99a}
+#sceneWrap{position:relative;border:1px solid #5d4437;border-radius:14px;overflow:hidden;background:#100e10;min-height:480px;box-shadow:0 18px 50px #0008}
+#scene{display:block;width:100%;height:480px}.scene-label{position:absolute;top:13px;left:15px;pointer-events:none;text-shadow:0 2px 6px #000}.scene-label strong{font:700 16px 'Noto Serif TC';color:#f1d9aa}.scene-label small{display:block;color:#c8b49b;font-size:11px;margin-top:3px}
+.scene-controls{position:absolute;right:12px;top:12px;display:flex;gap:6px}.scene-controls button{font-size:11px;padding:7px 9px}
+.board-strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:9px}.cell{background:#fffdf8;border:1px solid #e3dac8;border-radius:5px;text-align:center;padding:5px 1px;font-size:10px;color:#c9b69e;min-height:29px}.cell.current{background:#78502f;border-color:#edc777;color:#fff}.cell.done{background:#315044;color:#e2f5e9}
+.center-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.info-card{background:#fffdf8;border:1px solid #e3dac8;border-radius:10px;padding:12px}.info-card h3{margin:0 0 8px;font:600 14px 'Noto Serif TC';color:#e4c58e}.info-card p{margin:0;color:#4e4a42;font-size:12px;line-height:1.7}
+.action{margin-bottom:10px}.action label{display:block;color:#c7b69e;font-size:12px;margin-bottom:6px}.action select,.action input{width:100%;background:#120f10;border:1px solid #59463a;border-radius:8px;color:#f4e8d5;padding:9px}
+.action-row{display:flex;gap:8px}.action-row>*{flex:1}.full{width:100%}
+.log{max-height:220px;overflow:auto;font-size:12px;line-height:1.7;color:#625d54}.log div{padding:7px 0;border-bottom:1px solid #382d2b}
+.scoreline{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:#c8b8a7}.scoreline b{color:#f0d49e}
+.notice{border:1px solid #725537;background:#34271d;border-radius:9px;padding:10px;font-size:12px;line-height:1.6;color:#f0d8ae;margin:10px 0}
+.overlay{position:fixed;inset:0;background:#080708dd;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(520px,100%);background:#211a1b;border:1px solid #927044;border-radius:16px;padding:24px;box-shadow:0 24px 90px #000b}.modal h2{font:800 24px 'Noto Serif TC';color:#f2d69e;margin:0 0 8px}.modal p{color:#c9bba9;font-size:13px;line-height:1.7}.modal .field{margin:12px 0}.field label{display:block;font-size:12px;color:#cdbb9e;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border-radius:8px;background:#100d0e;color:#fff;border:1px solid #5b4539}.hidden{display:none!important}
+.rank{display:flex;justify-content:space-between;border-bottom:1px solid #4a3932;padding:9px 0}.rank:first-child{color:#f0d28e}.muted{color:#ad9b89;font-size:11px}
+@media(max-width:1050px){.layout{grid-template-columns:230px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .panel{margin:0}}
+@media(max-width:680px){.wrap{padding:10px}.layout{grid-template-columns:1fr}.left,.right{display:block}.right .panel{margin-bottom:10px}#sceneWrap{min-height:330px}#scene{height:330px}.board-strip{grid-template-columns:repeat(6,1fr)}header{align-items:flex-start;flex-direction:column}.center-bottom{grid-template-columns:1fr}}
+
+#sceneWrap{min-height:0!important;background:#e7ddc8!important;border:1px solid #c9b994;border-radius:12px;overflow:hidden}
+#scene,#sceneWrap .scene-label,#sceneWrap .scene-controls{display:none!important}
+#exactMapStage{position:relative;width:100%;line-height:0;background:#e7ddc8}
+#exactBoardMap{display:block;width:100%;height:auto;object-fit:contain}
+.map-title{position:absolute;top:8px;left:8px;background:#fff8e9e8;color:#82443c;border:1px solid #d4bd91;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;line-height:1.3}
+.dice-overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#17120fc9;backdrop-filter:blur(3px)}
+.dice-panel{width:min(340px,calc(100% - 28px));min-width:0;padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;border:2px solid #d6b36e;border-radius:18px;background:linear-gradient(145deg,#fff8e9,#e7d3ad);box-shadow:0 18px 55px #0008;color:#4b3024;line-height:1.45;overflow-wrap:anywhere}
+.dice-cube{flex:0 0 82px;width:82px;height:82px;margin:0 auto 14px;border:3px solid #9b6b37;border-radius:18px;background:linear-gradient(145deg,#fff,#f0dfbf);display:grid;place-items:center;font-size:48px;line-height:1;font-weight:900;color:#8f3f36;box-shadow:inset 0 2px 8px #fff,0 8px 14px #4a2e1c55}
+.dice-cube.rolling{animation:diceRoll .16s linear infinite}
+.dice-caption{display:block;width:100%;min-height:1.6em;margin:0;font-weight:900;font-size:16px;line-height:1.6;letter-spacing:.04em;white-space:normal;word-break:keep-all}
+.dice-result{display:block;width:100%;min-height:1.5em;margin:6px 0 0;font-size:14px;line-height:1.6;font-weight:800;color:#8d473a;white-space:normal;word-break:keep-all}
+@media(max-width:420px){.dice-panel{width:calc(100% - 20px);padding:20px 16px}.dice-caption{font-size:15px}.dice-result{font-size:13px}}
+@keyframes diceRoll{0%{transform:rotate(-10deg) scale(.96)}25%{transform:rotate(12deg) scale(1.04)}50%{transform:rotate(-8deg) scale(.98)}75%{transform:rotate(10deg) scale(1.03)}100%{transform:rotate(-10deg) scale(.96)}}
+
+#mapTokens{position:absolute;inset:0;pointer-events:none}
+
+.map-token{position:absolute;width:42px;height:58px;z-index:4;transform:translate(-50%,-88%);transition:left .2s linear,top .2s linear;pointer-events:none;filter:drop-shadow(0 3px 2px #30251b55)}
+.map-token .figure{position:absolute;inset:0;transform-style:preserve-3d;perspective:220px}
+.map-token .base{position:absolute;left:8px;bottom:0;width:27px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#fff8d9,#9b8059 58%,#55402e 100%);box-shadow:0 2px 3px #34271e88;transform:rotateX(58deg)}
+.map-token .legs{position:absolute;left:14px;bottom:8px;width:16px;height:14px;display:flex;gap:3px;justify-content:center}
+.map-token .leg{width:6px;height:13px;border-radius:2px 2px 3px 3px;background:linear-gradient(90deg,#463a34,var(--token-dark) 55%,#241e1b);transform:skewY(-5deg);box-shadow:1px 0 1px #fff4}
+.map-token .body{position:absolute;left:11px;bottom:20px;width:21px;height:22px;border-radius:7px 7px 5px 5px;background:linear-gradient(105deg,var(--token-light),var(--token-color) 48%,var(--token-dark));border:1px solid #ffffffa8;box-shadow:inset -3px 0 3px #0003,2px 2px 2px #30251b66;transform:rotateY(-12deg)}
+.map-token .arm{position:absolute;top:24px;width:6px;height:17px;border-radius:4px;background:linear-gradient(90deg,var(--token-light),var(--token-dark));box-shadow:1px 1px 1px #30251b55}
+.map-token .arm.left{left:7px;transform:rotate(15deg)}.map-token .arm.right{right:6px;transform:rotate(-18deg)}
+.map-token .neck{position:absolute;left:19px;bottom:40px;width:6px;height:5px;background:#d9a77d}
+.map-token .head{position:absolute;left:13px;bottom:42px;width:17px;height:17px;border-radius:48% 48% 45% 45%;background:radial-gradient(circle at 35% 28%,#ffe0b8,#d9a178 62%,#9a6248);border:1px solid #fff0;box-shadow:inset -2px -1px 2px #73452c66,1px 2px 2px #30251b66}
+.map-token .hair{position:absolute;left:12px;bottom:52px;width:18px;height:9px;border-radius:9px 9px 3px 3px;background:linear-gradient(110deg,#514039,#211d1c 65%,#100f0e);z-index:2}
+.map-token .face{position:absolute;left:23px;bottom:48px;width:2px;height:2px;border-radius:50%;background:#38261e;z-index:3}
+.map-token .number{position:absolute;left:17px;bottom:25px;color:#fff;font-size:8px;font-weight:900;text-shadow:0 1px 2px #000;z-index:4}
+.map-token.active{filter:drop-shadow(0 0 4px #f5c95f) drop-shadow(0 3px 2px #30251b55)}
+.map-token.hop{animation:boardHop .36s ease}
+@keyframes boardHop{0%,100%{margin-top:0}45%{margin-top:-25px;filter:drop-shadow(0 9px 4px #32251c77)}}
+@media(max-width:680px){.map-token{transform:translate(-50%,-88%) scale(.82);transform-origin:bottom center}}
+45%{margin-top:-23px;filter:drop-shadow(0 8px 3px #32251c66)}}
+.game-modal{width:min(720px,96vw);max-height:90vh;overflow:auto;background:#fbf4e5;color:#332c25;border:3px solid #b88c50;border-radius:17px;padding:20px;box-shadow:0 20px 70px #0009}
+.game-modal h2{margin:0 0 12px;color:#9d443e;font:800 24px 'Noto Serif TC',serif}
+.card-art{max-width:480px;min-height:210px;margin:12px auto;padding:24px;border:8px double #c2a36d;border-radius:16px;background:linear-gradient(145deg,#fff9eb,#ead9b8);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card-art .kind{font-size:13px;letter-spacing:.18em;color:#90764e}
+.card-art .name{font-size:28px;font-weight:900;color:#9d443e;margin:12px 0}
+.card-art .detail{font-size:15px;line-height:1.8;color:#4f463b}
+.room-interior{height:270px;position:relative;overflow:hidden;border:2px solid #b99b70;border-radius:12px;margin:12px 0;background:linear-gradient(#dce8e4 0 58%,#a88766 58% 100%)}
+.room-interior:before{content:"";position:absolute;left:8%;right:8%;top:10%;height:43%;background:linear-gradient(90deg,#9abbb4,#e4eee7);border:9px solid #f1e8d7;box-shadow:0 7px 0 #8a6b4e}
+.room-interior:after{content:"";position:absolute;left:15%;right:15%;bottom:9%;height:25%;background:repeating-linear-gradient(90deg,#77563c 0 14%,#b18b5d 14% 17%);border:3px solid #614833;border-radius:5px}
+.room-object{position:absolute;z-index:2;font-size:40px;filter:drop-shadow(0 4px 2px #3335)}
+.room-object.a{left:12%;bottom:15%}.room-object.b{right:12%;bottom:20%}.room-object.c{left:47%;top:13%}
+.modal-copy{font-size:15px;line-height:1.8;color:#51483d}
+#cardOverlay,#roomOverlay{z-index:30}
+@media(max-width:680px){.room-interior{height:190px}.game-modal{padding:14px}.card-art .name{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><h1>戲劇系生存指南</h1><p>THEATRE STUDENT SURVIVAL GUIDE · V1.0</p></div><div class="pill" id="roundPill">尚未開局</div></header>
+<div class="layout">
+<aside class="left">
+<section class="panel"><h2>演員名單</h2><div id="players"><p class="muted">建立遊戲後顯示玩家資訊。</p></div></section>
+<section class="panel" style="margin-top:12px"><h2>本回合角色</h2><div id="activeDetails"><p class="muted">等待開局</p></div></section>
+</aside>
+<main>
+<div id="sceneWrap">
+<div id="exactMapStage">
+<img id="exactBoardMap" src="/static/board_exact_user_upload_ultra_hd.png" alt="企劃簡報原始高解析度遊戲地圖">
+<div id="mapTokens"></div>
+<div class="map-title">戲劇系生存指南｜原始桌遊地圖</div>
+<div id="diceOverlay" class="dice-overlay hidden">
+ <div class="dice-panel"><div id="diceCube" class="dice-cube rolling">⚄</div><div id="diceCaption" class="dice-caption">正在擲骰子…</div><div id="diceResult" class="dice-result"></div></div>
+</div>
+</div>
+</div>
+<div class="tile-legend" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font-size:11px;color:#4f4a40">
+<span>🟨 任務格</span><span>🟥 事件格</span><span>🟩 資源格</span><span>🟪 機會格</span><span>🟦 場景格</span><span>↗ 岔路</span><span>🎭 畢業公演</span></div>
+<div class="board-strip" id="boardStrip"></div>
+<div class="center-bottom">
+<div class="info-card"><h3>目前事件</h3><p id="eventText">建立遊戲後，擲骰踏上你的戲劇系生存之路。</p><div class="notice hidden" id="resultNotice"></div></div>
+<div class="info-card"><h3>得分紀錄</h3><div id="scoreBreakdown"><p class="muted">任務、畢業公演、其他事件與能力分數將於此顯示。</p></div></div>
+</div>
+</main>
+<aside class="right">
+<section class="panel"><h2>回合操作</h2>
+<div class="action"><label>能力選擇（適用於需要選擇能力的卡牌／資源格）</label><select id="choice"><option>演技</option><option>創作</option><option>技術</option><option>靈感</option></select></div>
+<div class="action"><label>第二項能力（夢想舞台卡）</label><select id="choice2"><option>創作</option><option>演技</option><option>技術</option></select></div>
+<div class="action"><label class="muted"><input type="checkbox" id="forceSuccess" style="width:auto"> 測試模式：任務挑戰強制成功</label></div>
+<button class="full" id="turnBtn" disabled>🎲 擲骰並執行回合</button>
+<div class="muted" style="margin-top:8px">系統依原始棋盤與卡牌規則自動判定移動及結果。</div>
+</section>
+<section class="panel"><h2>遊戲紀錄</h2><div class="log" id="log"><div>等待遊戲開始……</div></div><button class="ghost full" id="newBtn" style="margin-top:10px">重新開始／新遊戲</button></section>
+<section class="panel"><h2>操作說明</h2><div class="muted" style="line-height:1.8">每位玩家輪流擲骰，依序觸發任務、事件、機會、資源或場景格。先抵達終點者取得畢業公演 10 分；所有玩家抵達後結算能力分數。</div></section>
+</aside>
+</div>
+</div>
+<div class="overlay" id="setup">
+<div class="modal"><h2>開啟你的劇場人生</h2><p>建立 2～4 人遊戲。每位玩家選擇一種戲劇系角色，從起點出發，完成自己的畢業公演。</p>
+<div id="setupFields"></div><button class="full" id="startBtn">進入黑盒子劇場</button></div></div>
+<div class="overlay hidden" id="endOverlay"><div class="modal"><h2>🎭 畢業公演・最終排名</h2><p>所有玩家完成旅程，以下是本局最終成績。</p><div id="ranking"></div><button class="full" id="againBtn" style="margin-top:16px">再開一局</button></div></div>
+
+<div class="overlay hidden" id="roomOverlay"><div class="game-modal">
+<h2 id="roomName">校園場景</h2>
+<div class="room-interior"><span class="room-object a">🎭</span><span class="room-object b">🪑</span><span class="room-object c">🎬</span></div>
+<div class="modal-copy" id="roomTaskText"></div>
+<button class="full" id="roomOk">完成場景，返回地圖</button>
+</div></div>
+<div class="overlay hidden" id="cardOverlay"><div class="game-modal">
+<h2>格子效果與抽卡結果</h2>
+<div class="card-art"><div class="kind" id="cardKind"></div><div class="name" id="cardName"></div><div class="detail" id="cardDetail"></div></div>
+<div class="modal-copy" id="cardOutcome"></div>
+<button class="full" id="cardOk">確認並繼續</button>
+</div></div>
+<script>
+let state=null;
+let busy=false;
+// 直接使用使用者上傳的原始地圖圖檔；以下座標為圖面上路徑格子的中心點。
+const mapPathPixels=[
+ [130,840],
+ [270,870],[350,870],[430,870],[510,870],[590,870],[670,870],[750,870],[830,870],[910,870],[990,870],[1070,870],[1150,870],
+ [1175,790],[1175,710],[1175,630],[1175,550],
+ [1150,470],[1070,470],[990,470],[910,470],[830,470],[750,470],[670,470],[590,470],[510,470],[430,470],[350,470],[270,470],
+ [270,390],[270,310],[270,230],
+ [270,145],[350,145],[430,145],[510,145],[590,145],[670,145],[750,145],[830,145],[910,145],[990,145],
+ [1060,145]
+]
+const mapTokenColors=['#3f826c','#b64e48','#7761a0','#bd8b35'];
+function drawMapTokens(){
+ const holder=document.getElementById('mapTokens');if(!holder||!state)return;
+ holder.innerHTML='';
+ state.players.forEach((p,i)=>{
+  const pos=mapPathPixels[Math.min(p.position,mapPathPixels.length-1)];
+  const token=document.createElement('div');token.className='map-token'+(i===state.current_index?' active':'');
+  const colors=[
+   ['#4f9b82','#28624f','#a9e0c9'],
+   ['#d16b5e','#8e342e','#f5b1a5'],
+   ['#8c79c4','#514080','#d1c4ff'],
+   ['#d5a64b','#8c6421','#f7df9b']
+  ][i%4];
+  token.style.setProperty('--token-color',colors[0]);token.style.setProperty('--token-dark',colors[1]);token.style.setProperty('--token-light',colors[2]);
+  token.style.left=(pos[0]/1424*100)+'%';token.style.top=(pos[1]/1052*100)+'%';token.title=p.name;
+  token.innerHTML='<div class="figure"><div class="base"></div><div class="legs"><i class="leg"></i><i class="leg"></i></div><div class="arm left"></div><div class="arm right"></div><div class="body"></div><div class="neck"></div><div class="head"></div><div class="hair"></div><div class="face"></div><span class="number">'+(i+1)+'</span></div>';
+  holder.appendChild(token);
+ });
+}
+function playDiceAnimation(value,steps){
+ const overlay=document.getElementById('diceOverlay');
+ const cube=document.getElementById('diceCube');
+ const caption=document.getElementById('diceCaption');
+ const result=document.getElementById('diceResult');
+ const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ overlay.classList.remove('hidden');cube.classList.add('rolling');
+ caption.textContent='正在擲骰子…';result.textContent='';
+ return new Promise(resolve=>{
+  let ticks=0;
+  const timer=setInterval(()=>{
+   cube.textContent=faces[Math.floor(Math.random()*6)];
+   ticks++;
+   if(ticks>=10){
+    clearInterval(timer);cube.classList.remove('rolling');
+    cube.textContent=faces[Math.max(0,Math.min(5,value-1))];
+    caption.textContent='擲出 '+value+' 點！';
+    result.textContent='前進 '+steps+' 格';
+    setTimeout(()=>{overlay.classList.add('hidden');resolve()},850);
+   }
+  },85);
+ });
+}
+function moveMapToken(playerIndex,from,to){
+ return new Promise(resolve=>{
+  if(to<=from){drawMapTokens();resolve();return;}
+  const holder=document.getElementById('mapTokens');
+  const token=holder.children[playerIndex];
+  if(!token){drawMapTokens();resolve();return;}
+  let n=from;
+  const tick=()=>{
+   n++;
+   const pos=mapPathPixels[Math.min(n,mapPathPixels.length-1)];
+   token.style.left=(pos[0]/1424*100)+'%';token.style.top=(pos[1]/1052*100)+'%';
+   token.classList.remove('hop');void token.offsetWidth;token.classList.add('hop');
+   if(n<to)setTimeout(tick,330);else setTimeout(resolve,380);
+  };tick();
+ });
+}
+function showCardResult(result){
+ const names={task_success:'任務卡',task_fail:'任務卡',task_duplicate:'任務卡',event:'事件卡',resource:'資源格效果',stage_show:'畢業公演'};
+ const kind=names[result.type]||result.tile||'格子效果';
+ document.getElementById('cardKind').textContent=kind;
+ document.getElementById('cardName').textContent=result.card||result.ability||result.tile||'效果已觸發';
+ document.getElementById('cardDetail').textContent=result.message||'';
+ document.getElementById('cardOutcome').textContent='已依遊戲規則更新玩家能力、靈感或分數。';
+ document.getElementById('cardOverlay').classList.remove('hidden');
+}
+function showRoomResult(result){
+ document.getElementById('roomName').textContent=result.scene||'校園場景';
+ const sceneDescriptions={
+ '表演教室':'表演教室｜用表情和動作呈現一個情境',
+ '劇本創作教室':'劇本創作教室｜想出一個故事，並說出故事開端',
+ '舞蹈教室':'舞蹈教室｜運用肢體動作即興表演',
+ '排練場':'排練場｜與另一位玩家合作情境',
+ '影視拍攝現場':'影視拍攝現場｜面對鏡頭完成一句指定台詞',
+ '化妝間':'化妝間｜說出一場演出最喜歡的妝造',
+ '圖書館':'圖書館｜說出一本最近看過關於表演類型的書籍',
+ '學生休息區':'學生休息區｜靈感點數 +2',
+ '宿舍':'宿舍｜靈感點數 +2'
+ };
+ document.getElementById('roomTaskText').textContent=sceneDescriptions[result.scene]||result.message||'進入場景並完成指定互動。';
+ const icons=(result.scene||'').includes('舞蹈')?['🩰','🪞','🎵']:(result.scene||'').includes('創作')?['✍️','📖','📝']:(result.scene||'').includes('影視')?['🎥','💡','🎬']:['🎭','🪑','🎬'];
+ document.querySelectorAll('.room-object').forEach((el,i)=>el.textContent=icons[i]);
+ document.getElementById('roomOverlay').classList.remove('hidden');
+}
+document.getElementById('roomOk').onclick=()=>document.getElementById('roomOverlay').classList.add('hidden');
+document.getElementById('cardOk').onclick=()=>document.getElementById('cardOverlay').classList.add('hidden');
+
+const $=s=>document.querySelector(s);
+function setupForm(){let html='<div class="field"><label>玩家人數</label><select id="count"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option></select></div>';for(let i=0;i<2;i++)html+=playerField(i);$('#setupFields').innerHTML=html;if(!$('#setupFields').dataset.bound){$('#setupFields').addEventListener('change',e=>{if(e.target.id==='count'){const n=+e.target.value;let h=`<div class="field"><label>玩家人數</label><select id="count"><option value="2" ${n===2?'selected':''}>2 人</option><option value="3" ${n===3?'selected':''}>3 人</option><option value="4" ${n===4?'selected':''}>4 人</option></select></div>`;for(let i=0;i<n;i++)h+=playerField(i);$('#setupFields').innerHTML=h}});$('#setupFields').dataset.bound='1'}}
+function playerField(i){return `<div class="field"><label>玩家 ${i+1} 名稱與角色</label><div class="action-row"><input id="name${i}" maxlength="12" value="玩家${i+1}"><select id="role${i}"><option>表演者</option><option>編劇</option><option>舞台技術</option><option>全能型學生</option></select></div></div>`}
+setupForm();
+$('#startBtn').onclick=async()=>{const fields=[...$('#setupFields').querySelectorAll('input[id^=name]')];const names=fields.map(x=>x.value);const roles=names.map((_,i)=>$('#role'+i).value);try{const r=await fetch('/api/new',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({names,roles})});const data=await r.json();if(!r.ok)throw Error(data.error);state=data;$('#setup').classList.add('hidden');render();}catch(e){alert(e.message)}};
+$('#newBtn').onclick=()=>{$('#setup').classList.remove('hidden');$('#endOverlay').classList.add('hidden');setupForm()};
+$('#againBtn').onclick=()=>{$('#endOverlay').classList.add('hidden');$('#setup').classList.remove('hidden');setupForm()};
+function render(result=null){if(!state)return;drawMapTokens();$('#roundPill').textContent=`第 ${state.round} 週｜${state.game_over?'已結束':'進行中'}`;const current=state.players[state.current_index];$('#players').innerHTML=state.players.map((p,i)=>`<div class="player-card ${i===state.current_index&&!state.game_over?'active':''}"><div class="player-top"><span>${p.name}</span><span>${p.finished?'🎓 已畢業':'第 '+(p.position+1)+' 格'}</span></div><div class="role">${p.role}</div><div class="mini"><span>🎭 ${p.演技}</span><span>✍ ${p.創作}</span><span>🔧 ${p.技術}</span><span>✨ ${p.靈感}</span></div><div class="mini">目前分數：${p.score}</div></div>`).join('');
+if(current){$('#activeDetails').innerHTML=`<div class="player-top"><span>${current.name}</span><span class="role">${current.role}</span></div><div class="stat-grid"><div class="stat"><b>${current.演技}</b><span>演技</span></div><div class="stat"><b>${current.創作}</b><span>創作</span></div><div class="stat"><b>${current.技術}</b><span>技術</span></div><div class="stat"><b>${current.靈感}</b><span>靈感</span></div></div><div class="scoreline"><span>已完成任務</span><b>${current.task_count}</b></div><div class="scoreline"><span>目前分數</span><b>${current.score}</b></div>`}
+const pos=current?.position??0;$('#boardStrip').innerHTML=state.board.map((b,i)=>`<div class="cell ${i===pos?'current':(current&&i<pos?'done':'')}">${i+1}. ${b}</div>`).join('');
+$('#log').innerHTML=state.log.slice().reverse().map(x=>`<div>${x}</div>`).join('');
+if(result){$('#eventText').textContent=result.message;$('#resultNotice').classList.remove('hidden');$('#resultNotice').textContent=`骰子 ${result.dice} 點｜第 ${result.from+1} 格 → 第 ${result.to+1} 格`;if(result.type==='stage_show')$('#resultNotice').textContent+='｜畢業公演 +10 分';}
+if(state.game_over){$('#turnBtn').disabled=true;$('#eventText').textContent='全員完成畢業公演！最終排名已公布。';showFinal();}else{$('#turnBtn').disabled=busy;$('#turnBtn').textContent=`🎲 ${current.name} 擲骰並執行回合`;}
+const selected=state.players[state.current_index];if(selected){const b=selected.score_breakdown;$('#scoreBreakdown').innerHTML=`<div class="scoreline"><span>任務獎勵</span><b>${b.任務}</b></div><div class="scoreline"><span>畢業公演</span><b>${b.演出}</b></div><div class="scoreline"><span>其他事件</span><b>${b.其他}</b></div><div class="scoreline"><span>能力結算</span><b>${b.能力}</b></div>`}
+}
+function showFinal(){const ranked=[...state.players].sort((a,b)=>b.score-a.score);$('#ranking').innerHTML=ranked.map((p,i)=>`<div class="rank"><span>${['🥇','🥈','🥉','④'][i]} ${p.name} <small class="muted">${p.role}</small></span><b>${p.score} 分</b></div><div class="muted">任務 ${p.score_breakdown.任務}｜演出 ${p.score_breakdown.演出}｜其他 ${p.score_breakdown.其他}｜能力 ${p.score_breakdown.能力}</div>`).join('')+`<p>${state.winner.length>1?'並列優勝：':'優勝者：'}${state.winner.join('、')}</p>`;$('#endOverlay').classList.remove('hidden')}
+$('#turnBtn').onclick=async()=>{if(!state||busy||state.game_over)return;busy=true;$('#turnBtn').disabled=true;try{const oldState=state;const playerIndex=state.current_index;const from=state.players[playerIndex].position;const r=await fetch('/api/turn/'+state.game_id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:state.version,choice:$('#choice').value,second_choice:$('#choice2').value,force_success:$('#forceSuccess').checked})});const data=await r.json();if(r.status===409&&data.state){state=data.state;render();throw Error(data.error)}if(!r.ok)throw Error(data.error);state=data.state;const moved=state.players[playerIndex];moved.position=from;render();await playDiceAnimation(data.result.dice, data.result.to-from);await moveMapToken(playerIndex,from,data.result.to);moved.position=data.result.to;render(data.result);if(data.result.type==='scene'){showRoomResult(data.result)}else if(data.result.type!=='empty'){showCardResult(data.result)}}catch(e){$('#eventText').textContent=e.message}finally{busy=false;if(state&&!state.game_over)$('#turnBtn').disabled=false}};
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&state){try{const r=await fetch('/api/state/'+state.game_id);const d=await r.json();if(r.ok){state=d;render()}}catch(_){}}});
+</script>
+</body></html>
