@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戲劇系生存指南｜V1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1e7;--panel:#fffdf8;--panel2:#f8f4e9;--gold:#d8ad60;--cream:#292722;--muted:#746f64;--red:#a74440;--line:#e3dac8;--green:#64866e}
+*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:var(--cream);font-family:'Noto Sans TC',sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid #8d6c42;background:linear-gradient(135deg,#a77b42,#74502e);color:#fff5e5;border-radius:9px;padding:10px 15px;font-weight:700;transition:.18s}button:hover{filter:brightness(1.16);transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.ghost{background:#2a2222;border-color:#59453c}.danger{background:#51232b;border-color:#8c4650}.wrap{max-width:1500px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.brand h1{font:800 clamp(23px,3vw,34px) 'Noto Serif TC',serif;letter-spacing:.08em;margin:0;color:#a74440}.brand p{margin:4px 0 0;color:#746f64;font-size:12px;letter-spacing:.16em}
+.pill{border:1px solid #634c3b;border-radius:999px;padding:7px 12px;color:#d9bd8b;font-size:12px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:14px;align-items:start}
+.panel{background:linear-gradient(160deg,#fffefa,#fdfaf2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0005;padding:15px}
+.panel h2{font:700 16px 'Noto Serif TC',serif;color:#e7c68a;margin:0 0 12px;letter-spacing:.08em}
+.player-card{padding:11px;border:1px solid #483a34;border-radius:10px;margin-bottom:8px;background:#f8f4e9;cursor:pointer}.player-card.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #c99c58;background:#f4eadb}
+.player-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}.role{color:#c5a477;font-size:11px}.mini{font-size:12px;color:var(--muted);margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}.stat{background:#120f10;border:1px solid #40332e;border-radius:8px;padding:8px}.stat b{display:block;color:#f0d49e;font-size:18px}.stat span{font-size:11px;color:#b7a99a}
+#sceneWrap{position:relative;border:1px solid #5d4437;border-radius:14px;overflow:hidden;background:#100e10;min-height:480px;box-shadow:0 18px 50px #0008}
+#scene{display:block;width:100%;height:480px}.scene-label{position:absolute;top:13px;left:15px;pointer-events:none;text-shadow:0 2px 6px #000}.scene-label strong{font:700 16px 'Noto Serif TC';color:#f1d9aa}.scene-label small{display:block;color:#c8b49b;font-size:11px;margin-top:3px}
+.scene-controls{position:absolute;right:12px;top:12px;display:flex;gap:6px}.scene-controls button{font-size:11px;padding:7px 9px}
+.board-strip{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:9px}.cell{background:#fffdf8;border:1px solid #e3dac8;border-radius:5px;text-align:center;padding:5px 1px;font-size:10px;color:#c9b69e;min-height:29px}.cell.current{background:#78502f;border-color:#edc777;color:#fff}.cell.done{background:#315044;color:#e2f5e9}
+.center-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.info-card{background:#fffdf8;border:1px solid #e3dac8;border-radius:10px;padding:12px}.info-card h3{margin:0 0 8px;font:600 14px 'Noto Serif TC';color:#e4c58e}.info-card p{margin:0;color:#4e4a42;font-size:12px;line-height:1.7}
+.action{margin-bottom:10px}.action label{display:block;color:#c7b69e;font-size:12px;margin-bottom:6px}.action select,.action input{width:100%;background:#120f10;border:1px solid #59463a;border-radius:8px;color:#f4e8d5;padding:9px}
+.action-row{display:flex;gap:8px}.action-row>*{flex:1}.full{width:100%}
+.log{max-height:220px;overflow:auto;font-size:12px;line-height:1.7;color:#625d54}.log div{padding:7px 0;border-bottom:1px solid #382d2b}
+.scoreline{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:#c8b8a7}.scoreline b{color:#f0d49e}
+.notice{border:1px solid #725537;background:#34271d;border-radius:9px;padding:10px;font-size:12px;line-height:1.6;color:#f0d8ae;margin:10px 0}
+.overlay{position:fixed;inset:0;background:#080708dd;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(520px,100%);background:#211a1b;border:1px solid #927044;border-radius:16px;padding:24px;box-shadow:0 24px 90px #000b}.modal h2{font:800 24px 'Noto Serif TC';color:#f2d69e;margin:0 0 8px}.modal p{color:#c9bba9;font-size:13px;line-height:1.7}.modal .field{margin:12px 0}.field label{display:block;font-size:12px;color:#cdbb9e;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border-radius:8px;background:#100d0e;color:#fff;border:1px solid #5b4539}.hidden{display:none!important}
+.rank{display:flex;justify-content:space-between;border-bottom:1px solid #4a3932;padding:9px 0}.rank:first-child{color:#f0d28e}.muted{color:#ad9b89;font-size:11px}
+@media(max-width:1050px){.layout{grid-template-columns:230px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .panel{margin:0}}
+@media(max-width:680px){.wrap{padding:10px}.layout{grid-template-columns:1fr}.left,.right{display:block}.right .panel{margin-bottom:10px}#sceneWrap{min-height:330px}#scene{height:330px}.board-strip{grid-template-columns:repeat(6,1fr)}header{align-items:flex-start;flex-direction:column}.center-bottom{grid-template-columns:1fr}}
+
+#sceneWrap{min-height:0!important;background:#e7ddc8!important;border:1px solid #c9b994;border-radius:12px;overflow:hidden}
+#scene,#sceneWrap .scene-label,#sceneWrap .scene-controls{display:none!important}
+#exactMapStage{position:relative;width:100%;line-height:0;background:#e7ddc8}
+#exactBoardMap{display:block;width:100%;height:auto;object-fit:contain}
+.map-title{position:absolute;top:8px;left:8px;background:#fff8e9e8;color:#82443c;border:1px solid #d4bd91;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;line-height:1.3}
+.dice-overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#17120fc9;backdrop-filter:blur(3px)}
+.dice-panel{width:min(340px,calc(100% - 28px));min-width:0;padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;border:2px solid #d6b36e;border-radius:18px;background:linear-gradient(145deg,#fff8e9,#e7d3ad);box-shadow:0 18px 55px #0008;color:#4b3024;line-height:1.45;overflow-wrap:anywhere}
+.dice-cube{flex:0 0 82px;width:82px;height:82px;margin:0 auto 14px;border:3px solid #9b6b37;border-radius:18px;background:linear-gradient(145deg,#fff,#f0dfbf);display:grid;place-items:center;font-size:48px;line-height:1;font-weight:900;color:#8f3f36;box-shadow:inset 0 2px 8px #fff,0 8px 14px #4a2e1c55}
+.dice-cube.rolling{animation:diceRoll .16s linear infinite}
+.dice-caption{display:block;width:100%;min-height:1.6em;margin:0;font-weight:900;font-size:16px;line-height:1.6;letter-spacing:.04em;white-space:normal;word-break:keep-all}
+.dice-result{display:block;width:100%;min-height:1.5em;margin:6px 0 0;font-size:14px;line-height:1.6;font-weight:800;color:#8d473a;white-space:normal;word-break:keep-all}
+@media(max-width:420px){.dice-panel{width:calc(100% - 20px);padding:20px 16px}.dice-caption{font-size:15px}.dice-result{font-size:13px}}
+@keyframes diceRoll{0%{transform:rotate(-10deg) scale(.96)}25%{transform:rotate(12deg) scale(1.04)}50%{transform:rotate(-8deg) scale(.98)}75%{transform:rotate(10deg) scale(1.03)}100%{transform:rotate(-10deg) scale(.96)}}
+
+#mapTokens{position:absolute;inset:0;pointer-events:none}
+
+.map-token{position:absolute;width:42px;height:58px;z-index:4;transform:translate(-50%,-88%);transition:left .2s linear,top .2s linear;pointer-events:none;filter:drop-shadow(0 3px 2px #30251b55)}
+.map-token .figure{position:absolute;inset:0;transform-style:preserve-3d;perspective:220px}
+.map-token .base{position:absolute;left:8px;bottom:0;width:27px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 35% 30%,#fff8d9,#9b8059 58%,#55402e 100%);box-shadow:0 2px 3px #34271e88;transform:rotateX(58deg)}
+.map-token .legs{position:absolute;left:14px;bottom:8px;width:16px;height:14px;display:flex;gap:3px;justify-content:center}
+.map-token .leg{width:6px;height:13px;border-radius:2px 2px 3px 3px;background:linear-gradient(90deg,#463a34,var(--token-dark) 55%,#241e1b);transform:skewY(-5deg);box-shadow:1px 0 1px #fff4}
+.map-token .body{position:absolute;left:11px;bottom:20px;width:21px;height:22px;border-radius:7px 7px 5px 5px;background:linear-gradient(105deg,var(--token-light),var(--token-color) 48%,var(--token-dark));border:1px solid #ffffffa8;box-shadow:inset -3px 0 3px #0003,2px 2px 2px #30251b66;transform:rotateY(-12deg)}
+.map-token .arm{position:absolute;top:24px;width:6px;height:17px;border-radius:4px;background:linear-gradient(90deg,var(--token-light),var(--token-dark));box-shadow:1px 1px 1px #30251b55}
+.map-token .arm.left{left:7px;transform:rotate(15deg)}.map-token .arm.right{right:6px;transform:rotate(-18deg)}
+.map-token .neck{position:absolute;left:19px;bottom:40px;width:6px;height:5px;background:#d9a77d}
+.map-token .head{position:absolute;left:13px;bottom:42px;width:17px;height:17px;border-radius:48% 48% 45% 45%;background:radial-gradient(circle at 35% 28%,#ffe0b8,#d9a178 62%,#9a6248);border:1px solid #fff0;box-shadow:inset -2px -1px 2px #73452c66,1px 2px 2px #30251b66}
+.map-token .hair{position:absolute;left:12px;bottom:52px;width:18px;height:9px;border-radius:9px 9px 3px 3px;background:linear-gradient(110deg,#514039,#211d1c 65%,#100f0e);z-index:2}
+.map-token .face{position:absolute;left:23px;bottom:48px;width:2px;height:2px;border-radius:50%;background:#38261e;z-index:3}
+.map-token .number{position:absolute;left:17px;bottom:25px;color:#fff;font-size:8px;font-weight:900;text-shadow:0 1px 2px #000;z-index:4}
+.map-token.active{filter:drop-shadow(0 0 4px #f5c95f) drop-shadow(0 3px 2px #30251b55)}
+.map-token.hop{animation:boardHop .36s ease}
+@keyframes boardHop{0%,100%{margin-top:0}45%{margin-top:-25px;filter:drop-shadow(0 9px 4px #32251c77)}}
+@media(max-width:680px){.map-token{transform:translate(-50%,-88%) scale(.82);transform-origin:bottom center}}
+45%{margin-top:-23px;filter:drop-shadow(0 8px 3px #32251c66)}}
+.game-modal{width:min(720px,96vw);max-height:90vh;overflow:auto;background:#fbf4e5;color:#332c25;border:3px solid #b88c50;border-radius:17px;padding:20px;box-shadow:0 20px 70px #0009}
+.game-modal h2{margin:0 0 12px;color:#9d443e;font:800 24px 'Noto Serif TC',serif}
+.card-art{max-width:480px;min-height:210px;margin:12px auto;padding:24px;border:8px double #c2a36d;border-radius:16px;background:linear-gradient(145deg,#fff9eb,#ead9b8);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card-art .kind{font-size:13px;letter-spacing:.18em;color:#90764e}
+.card-art .name{font-size:28px;font-weight:900;color:#9d443e;margin:12px 0}
+.card-art .detail{font-size:15px;line-height:1.8;color:#4f463b}
+.room-interior{height:270px;position:relative;overflow:hidden;border:2px solid #b99b70;border-radius:12px;margin:12px 0;background:linear-gradient(#dce8e4 0 58%,#a88766 58% 100%)}
+.room-interior:before{content:"";position:absolute;left:8%;right:8%;top:10%;height:43%;background:linear-gradient(90deg,#9abbb4,#e4eee7);border:9px solid #f1e8d7;box-shadow:0 7px 0 #8a6b4e}
+.room-interior:after{content:"";position:absolute;left:15%;right:15%;bottom:9%;height:25%;background:repeating-linear-gradient(90deg,#77563c 0 14%,#b18b5d 14% 17%);border:3px solid #614833;border-radius:5px}
+.room-object{position:absolute;z-index:2;font-size:40px;filter:drop-shadow(0 4px 2px #3335)}
+.room-object.a{left:12%;bottom:15%}.room-object.b{right:12%;bottom:20%}.room-object.c{left:47%;top:13%}
+.modal-copy{font-size:15px;line-height:1.8;color:#51483d}
+#cardOverlay,#roomOverlay{z-index:30}
+@media(max-width:680px){.room-interior{height:190px}.game-modal{padding:14px}.card-art .name{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><h1>戲劇系生存指南</h1><p>THEATRE STUDENT SURVIVAL GUIDE · V1.0</p></div><div class="pill" id="roundPill">尚未開局</div></header>
+<div class="layout">
+<aside class="left">
+<section class="panel"><h2>演員名單</h2><div id="players"><p class="muted">建立遊戲後顯示玩家資訊。</p></div></section>
+<section class="panel" style="margin-top:12px"><h2>本回合角色</h2><div id="activeDetails"><p class="muted">等待開局</p></div></section>
+</aside>
+<main>
+<div id="sceneWrap">
+<div id="exactMapStage">
+<img id="exactBoardMap" src="/static/board_exact_user_upload_ultra_hd.png" alt="企劃簡報原始高解析度遊戲地圖">
+<div id="mapTokens"></div>
+<div class="map-title">戲劇系生存指南｜原始桌遊地圖</div>
+<div id="diceOverlay" class="dice-overlay hidden">
+ <div class="dice-panel"><div id="diceCube" class="dice-cube rolling">⚄</div><div id="diceCaption" class="dice-caption">正在擲骰子…</div><div id="diceResult" class="dice-result"></div></div>
+</div>
+</div>
+</div>
+<div class="tile-legend" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font-size:11px;color:#4f4a40">
+<span>🟨 任務格</span><span>🟥 事件格</span><span>🟩 資源格</span><span>🟪 機會格</span><span>🟦 場景格</span><span>↗ 岔路</span><span>🎭 畢業公演</span></div>
+<div class="board-strip" id="boardStrip"></div>
+<div class="center-bottom">
+<div class="info-card"><h3>目前事件</h3><p id="eventText">建立遊戲後，擲骰踏上你的戲劇系生存之路。</p><div class="notice hidden" id="resultNotice"></div></div>
+<div class="info-card"><h3>得分紀錄</h3><div id="scoreBreakdown"><p class="muted">任務、畢業公演、其他事件與能力分數將於此顯示。</p></div></div>
+</div>
+</main>
+<aside class="right">
+<section class="panel"><h2>回合操作</h2>
+<div class="action"><label>能力選擇（適用於需要選擇能力的卡牌／資源格）</label><select id="choice"><option>演技</option><option>創作</option><option>技術</option><option>靈感</option></select></div>
+<div class="action"><label>第二項能力（夢想舞台卡）</label><select id="choice2"><option>創作</option><option>演技</option><option>技術</option></select></div>
+<div class="action"><label class="muted"><input type="checkbox" id="forceSuccess" style="width:auto"> 測試模式：任務挑戰強制成功</label></div>
+<button class="full" id="turnBtn" disabled>🎲 擲骰並執行回合</button>
+<div class="muted" style="margin-top:8px">系統依原始棋盤與卡牌規則自動判定移動及結果。</div>
+</section>
+<section class="panel"><h2>遊戲紀錄</h2><div class="log" id="log"><div>等待遊戲開始……</div></div><button class="ghost full" id="newBtn" style="margin-top:10px">重新開始／新遊戲</button></section>
+<section class="panel"><h2>操作說明</h2><div class="muted" style="line-height:1.8">每位玩家輪流擲骰，依序觸發任務、事件、機會、資源或場景格。先抵達終點者取得畢業公演 10 分；所有玩家抵達後結算能力分數。</div></section>
+</aside>
+</div>
+</div>
+<div class="overlay" id="setup">
+<div class="modal"><h2>開啟你的劇場人生</h2><p>建立 2～4 人遊戲。每位玩家選擇一種戲劇系角色，從起點出發，完成自己的畢業公演。</p>
+<div id="setupFields"></div><button class="full" id="startBtn">進入黑盒子劇場</button></div></div>
+<div class="overlay hidden" id="endOverlay"><div class="modal"><h2>🎭 畢業公演・最終排名</h2><p>所有玩家完成旅程，以下是本局最終成績。</p><div id="ranking"></div><button class="full" id="againBtn" style="margin-top:16px">再開一局</button></div></div>
+
+<div class="overlay hidden" id="roomOverlay"><div class="game-modal">
+<h2 id="roomName">校園場景</h2>
+<div class="room-interior"><span class="room-object a">🎭</span><span class="room-object b">🪑</span><span class="room-object c">🎬</span></div>
+<div class="modal-copy" id="roomTaskText"></div>
+<button class="full" id="roomOk">完成場景，返回地圖</button>
+</div></div>
+<div class="overlay hidden" id="cardOverlay"><div class="game-modal">
+<h2>格子效果與抽卡結果</h2>
+<div class="card-art"><div class="kind" id="cardKind"></div><div class="name" id="cardName"></div><div class="detail" id="cardDetail"></div></div>
+<div class="modal-copy" id="cardOutcome"></div>
+<button class="full" id="cardOk">確認並繼續</button>
+</div></div>
+<script>
+let state=null;
+let busy=false;
+// 直接使用使用者上傳的原始地圖圖檔；以下座標為圖面上路徑格子的中心點。
+const mapPathPixels=[
+ [130,840],
+ [270,870],[350,870],[430,870],[510,870],[590,870],[670,870],[750,870],[830,870],[910,870],[990,870],[1070,870],[1150,870],
+ [1175,790],[1175,710],[1175,630],[1175,550],
+ [1150,470],[1070,470],[990,470],[910,470],[830,470],[750,470],[670,470],[590,470],[510,470],[430,470],[350,470],[270,470],
+ [270,390],[270,310],[270,230],
+ [270,145],[350,145],[430,145],[510,145],[590,145],[670,145],[750,145],[830,145],[910,145],[990,145],
+ [1060,145]
+]
+const mapTokenColors=['#3f826c','#b64e48','#7761a0','#bd8b35'];
+function drawMapTokens(){
+ const holder=document.getElementById('mapTokens');if(!holder||!state)return;
+ holder.innerHTML='';
+ state.players.forEach((p,i)=>{
+  const pos=mapPathPixels[Math.min(p.position,mapPathPixels.length-1)];
+  const token=document.createElement('div');token.className='map-token'+(i===state.current_index?' active':'');
+  const colors=[
+   ['#4f9b82','#28624f','#a9e0c9'],
+   ['#d16b5e','#8e342e','#f5b1a5'],
+   ['#8c79c4','#514080','#d1c4ff'],
+   ['#d5a64b','#8c6421','#f7df9b']
+  ][i%4];
+  token.style.setProperty('--token-color',colors[0]);token.style.setProperty('--token-dark',colors[1]);token.style.setProperty('--token-light',colors[2]);
+  token.style.left=(pos[0]/1424*100)+'%';token.style.top=(pos[1]/1052*100)+'%';token.title=p.name;
+  token.innerHTML='<div class="figure"><div class="base"></div><div class="legs"><i class="leg"></i><i class="leg"></i></div><div class="arm left"></div><div class="arm right"></div><div class="body"></div><div class="neck"></div><div class="head"></div><div class="hair"></div><div class="face"></div><span class="number">'+(i+1)+'</span></div>';
+  holder.appendChild(token);
+ });
+}
+function playDiceAnimation(value,steps){
+ const overlay=document.getElementById('diceOverlay');
+ const cube=document.getElementById('diceCube');
+ const caption=document.getElementById('diceCaption');
+ const result=document.getElementById('diceResult');
+ const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+ overlay.classList.remove('hidden');cube.classList.add('rolling');
+ caption.textContent='正在擲骰子…';result.textContent='';
+ return new Promise(resolve=>{
+  let ticks=0;
+  const timer=setInterval(()=>{
+   cube.textContent=faces[Math.floor(Math.random()*6)];
+   ticks++;
+   if(ticks>=10){
+    clearInterval(timer);cube.classList.remove('rolling');
+    cube.textContent=faces[Math.max(0,Math.min(5,value-1))];
+    caption.textContent='擲出 '+value+' 點！';
+    result.textContent='前進 '+steps+' 格';
+    setTimeout(()=>{overlay.classList.add('hidden');resolve()},850);
+   }
+  },85);
+ });
+}
+function moveMapToken(playerIndex,from,to){
+ return new Promise(resolve=>{
+  if(to<=from){drawMapTokens();resolve();return;}
+  const holder=document.getElementById('mapTokens');
+  const token=holder.children[playerIndex];
+  if(!token){drawMapTokens();resolve();return;}
+  let n=from;
+  const tick=()=>{
+   n++;
+   const pos=mapPathPixels[Math.min(n,mapPathPixels.length-1)];
+   token.style.left=(pos[0]/1424*100)+'%';token.style.top=(pos[1]/1052*100)+'%';
+   token.classList.remove('hop');void token.offsetWidth;token.classList.add('hop');
+   if(n<to)setTimeout(tick,330);else setTimeout(resolve,380);
+  };tick();
+ });
+}
+function showCardResult(result){
+ const names={task_success:'任務卡',task_fail:'任務卡',task_duplicate:'任務卡',event:'事件卡',resource:'資源格效果',stage_show:'畢業公演'};
+ const kind=names[result.type]||result.tile||'格子效果';
+ document.getElementById('cardKind').textContent=kind;
+ document.getElementById('cardName').textContent=result.card||result.ability||result.tile||'效果已觸發';
+ document.getElementById('cardDetail').textContent=result.message||'';
+ document.getElementById('cardOutcome').textContent='已依遊戲規則更新玩家能力、靈感或分數。';
+ document.getElementById('cardOverlay').classList.remove('hidden');
+}
+function showRoomResult(result){
+ document.getElementById('roomName').textContent=result.scene||'校園場景';
+ const sceneDescriptions={
+ '表演教室':'表演教室｜用表情和動作呈現一個情境',
+ '劇本創作教室':'劇本創作教室｜想出一個故事，並說出故事開端',
+ '舞蹈教室':'舞蹈教室｜運用肢體動作即興表演',
+ '排練場':'排練場｜與另一位玩家合作情境',
+ '影視拍攝現場':'影視拍攝現場｜面對鏡頭完成一句指定台詞',
+ '化妝間':'化妝間｜說出一場演出最喜歡的妝造',
+ '圖書館':'圖書館｜說出一本最近看過關於表演類型的書籍',
+ '學生休息區':'學生休息區｜靈感點數 +2',
+ '宿舍':'宿舍｜靈感點數 +2'
+ };
+ document.getElementById('roomTaskText').textContent=sceneDescriptions[result.scene]||result.message||'進入場景並完成指定互動。';
+ const icons=(result.scene||'').includes('舞蹈')?['🩰','🪞','🎵']:(result.scene||'').includes('創作')?['✍️','📖','📝']:(result.scene||'').includes('影視')?['🎥','💡','🎬']:['🎭','🪑','🎬'];
+ document.querySelectorAll('.room-object').forEach((el,i)=>el.textContent=icons[i]);
+ document.getElementById('roomOverlay').classList.remove('hidden');
+}
+document.getElementById('roomOk').onclick=()=>document.getElementById('roomOverlay').classList.add('hidden');
+document.getElementById('cardOk').onclick=()=>document.getElementById('cardOverlay').classList.add('hidden');
+
+const $=s=>document.querySelector(s);
+function setupForm(){let html='<div class="field"><label>玩家人數</label><select id="count"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option></select></div>';for(let i=0;i<2;i++)html+=playerField(i);$('#setupFields').innerHTML=html;if(!$('#setupFields').dataset.bound){$('#setupFields').addEventListener('change',e=>{if(e.target.id==='count'){const n=+e.target.value;let h=`<div class="field"><label>玩家人數</label><select id="count"><option value="2" ${n===2?'selected':''}>2 人</option><option value="3" ${n===3?'selected':''}>3 人</option><option value="4" ${n===4?'selected':''}>4 人</option></select></div>`;for(let i=0;i<n;i++)h+=playerField(i);$('#setupFields').innerHTML=h}});$('#setupFields').dataset.bound='1'}}
+function playerField(i){return `<div class="field"><label>玩家 ${i+1} 名稱與角色</label><div class="action-row"><input id="name${i}" maxlength="12" value="玩家${i+1}"><select id="role${i}"><option>表演者</option><option>編劇</option><option>舞台技術</option><option>全能型學生</option></select></div></div>`}
+setupForm();
+$('#startBtn').onclick=async()=>{const fields=[...$('#setupFields').querySelectorAll('input[id^=name]')];const names=fields.map(x=>x.value);const roles=names.map((_,i)=>$('#role'+i).value);try{const r=await fetch('/api/new',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({names,roles})});const data=await r.json();if(!r.ok)throw Error(data.error);state=data;$('#setup').classList.add('hidden');render();}catch(e){alert(e.message)}};
+$('#newBtn').onclick=()=>{$('#setup').classList.remove('hidden');$('#endOverlay').classList.add('hidden');setupForm()};
+$('#againBtn').onclick=()=>{$('#endOverlay').classList.add('hidden');$('#setup').classList.remove('hidden');setupForm()};
+function render(result=null){if(!state)return;drawMapTokens();$('#roundPill').textContent=`第 ${state.round} 週｜${state.game_over?'已結束':'進行中'}`;const current=state.players[state.current_index];$('#players').innerHTML=state.players.map((p,i)=>`<div class="player-card ${i===state.current_index&&!state.game_over?'active':''}"><div class="player-top"><span>${p.name}</span><span>${p.finished?'🎓 已畢業':'第 '+(p.position+1)+' 格'}</span></div><div class="role">${p.role}</div><div class="mini"><span>🎭 ${p.演技}</span><span>✍ ${p.創作}</span><span>🔧 ${p.技術}</span><span>✨ ${p.靈感}</span></div><div class="mini">目前分數：${p.score}</div></div>`).join('');
+if(current){$('#activeDetails').innerHTML=`<div class="player-top"><span>${current.name}</span><span class="role">${current.role}</span></div><div class="stat-grid"><div class="stat"><b>${current.演技}</b><span>演技</span></div><div class="stat"><b>${current.創作}</b><span>創作</span></div><div class="stat"><b>${current.技術}</b><span>技術</span></div><div class="stat"><b>${current.靈感}</b><span>靈感</span></div></div><div class="scoreline"><span>已完成任務</span><b>${current.task_count}</b></div><div class="scoreline"><span>目前分數</span><b>${current.score}</b></div>`}
+const pos=current?.position??0;$('#boardStrip').innerHTML=state.board.map((b,i)=>`<div class="cell ${i===pos?'current':(current&&i<pos?'done':'')}">${i+1}. ${b}</div>`).join('');
+$('#log').innerHTML=state.log.slice().reverse().map(x=>`<div>${x}</div>`).join('');
+if(result){$('#eventText').textContent=result.message;$('#resultNotice').classList.remove('hidden');$('#resultNotice').textContent=`骰子 ${result.dice} 點｜第 ${result.from+1} 格 → 第 ${result.to+1} 格`;if(result.type==='stage_show')$('#resultNotice').textContent+='｜畢業公演 +10 分';}
+if(state.game_over){$('#turnBtn').disabled=true;$('#eventText').textContent='全員完成畢業公演！最終排名已公布。';showFinal();}else{$('#turnBtn').disabled=busy;$('#turnBtn').textContent=`🎲 ${current.name} 擲骰並執行回合`;}
+const selected=state.players[state.current_index];if(selected){const b=selected.score_breakdown;$('#scoreBreakdown').innerHTML=`<div class="scoreline"><span>任務獎勵</span><b>${b.任務}</b></div><div class="scoreline"><span>畢業公演</span><b>${b.演出}</b></div><div class="scoreline"><span>其他事件</span><b>${b.其他}</b></div><div class="scoreline"><span>能力結算</span><b>${b.能力}</b></div>`}
+}
+function showFinal(){const ranked=[...state.players].sort((a,b)=>b.score-a.score);$('#ranking').innerHTML=ranked.map((p,i)=>`<div class="rank"><span>${['🥇','🥈','🥉','④'][i]} ${p.name} <small class="muted">${p.role}</small></span><b>${p.score} 分</b></div><div class="muted">任務 ${p.score_breakdown.任務}｜演出 ${p.score_breakdown.演出}｜其他 ${p.score_breakdown.其他}｜能力 ${p.score_breakdown.能力}</div>`).join('')+`<p>${state.winner.length>1?'並列優勝：':'優勝者：'}${state.winner.join('、')}</p>`;$('#endOverlay').classList.remove('hidden')}
+$('#turnBtn').onclick=async()=>{if(!state||busy||state.game_over)return;busy=true;$('#turnBtn').disabled=true;try{const oldState=state;const playerIndex=state.current_index;const from=state.players[playerIndex].position;const r=await fetch('/api/turn/'+state.game_id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:state.version,choice:$('#choice').value,second_choice:$('#choice2').value,force_success:$('#forceSuccess').checked})});const data=await r.json();if(r.status===409&&data.state){state=data.state;render();throw Error(data.error)}if(!r.ok)throw Error(data.error);state=data.state;const moved=state.players[playerIndex];moved.position=from;render();await playDiceAnimation(data.result.dice, data.result.to-from);await moveMapToken(playerIndex,from,data.result.to);moved.position=data.result.to;render(data.result);if(data.result.type==='scene'){showRoomResult(data.result)}else if(data.result.type!=='empty'){showCardResult(data.result)}}catch(e){$('#eventText').textContent=e.message}finally{busy=false;if(state&&!state.game_over)$('#turnBtn').disabled=false}};
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&state){try{const r=await fetch('/api/state/'+state.game_id);const d=await r.json();if(r.ok){state=d;render()}}catch(_){}}});
+</script>
+</body></html>
+
+import sys, types, unittest
+
+# The game-rule tests can run even before Flask is installed.
+try:
+    import flask  # noqa
+except ModuleNotFoundError:
+    fake = types.ModuleType("flask")
+    class FakeFlask:
+        def __init__(self, *a, **k): self.config = {}
+        def get(self, *a, **k): return lambda f: f
+        def post(self, *a, **k): return lambda f: f
+        def errorhandler(self, *a, **k): return lambda f: f
+        def run(self, *a, **k): pass
+    fake.Flask = FakeFlask
+    fake.jsonify = lambda *a, **k: a[0] if a else {}
+    fake.render_template = lambda *a, **k: ""
+    fake.request = types.SimpleNamespace(get_json=lambda **k: {})
+    sys.modules["flask"] = fake
+
+from app import new_game, apply_task, finish_if_needed, TASK_CARDS, resolve_tile, do_turn, BOARD
+
+class GameTests(unittest.TestCase):
+    def setUp(self):
+        self.game = new_game({"names":["甲","乙"],"roles":["表演者","編劇"]})
+
+    def test_create_game_initial_state(self):
+        self.assertEqual(len(self.game["players"]), 2)
+        self.assertEqual(self.game["version"], 0)
+        self.assertEqual(self.game["players"][0]["靈感"], 3)
+        self.assertEqual(self.game["players"][0]["position"], 0)
+
+    def test_invalid_player_count(self):
+        with self.assertRaises(ValueError):
+            new_game({"names":["只有一人"],"roles":["表演者"]})
+
+    def test_task_reward_only_once(self):
+        p = self.game["players"][0]
+        card = next(c for c in TASK_CARDS if c[0] == "即興表演")
+        first = apply_task(p, card, force_success=True)
+        score = p["score"]
+        second = apply_task(p, card, force_success=True)
+        self.assertEqual(first["type"], "task_success")
+        self.assertEqual(second["type"], "task_duplicate")
+        self.assertEqual(p["score"], score)
+        self.assertEqual(score, 2)
+
+    def test_ability_score_formula(self):
+        p = self.game["players"][0]
+        q = self.game["players"][1]
+        p["演技"], p["創作"], p["技術"] = 4, 2, 3
+        p["finished"] = q["finished"] = True
+        finish_if_needed(self.game)
+        self.assertEqual(p["score_breakdown"]["能力"], 3)
+        self.assertEqual(p["score"], 3)
+
+    def test_stage_awarded_once(self):
+        p = self.game["players"][0]
+        p["position"] = len(BOARD) - 1
+        first = resolve_tile(p)
+        second = resolve_tile(p)
+        self.assertEqual(first["type"], "stage_show")
+        self.assertEqual(p["score_breakdown"]["演出"], 10)
+        self.assertEqual(p["score"], 10)
+
+    def test_turn_advances_and_version(self):
+        old = self.game["version"]
+        result = do_turn(self.game, {"choice":"演技"})
+        self.assertIn("dice", result)
+        self.assertEqual(self.game["version"], old + 1)
+        self.assertNotEqual(self.game["current_index"], -1)
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+import random
+import os
+import uuid
+from copy import deepcopy
+from threading import RLock
+from flask import Flask, jsonify, render_template, request
+
+app = Flask(__name__)
+app.config["JSON_AS_ASCII"] = False
+
+ABILITIES = ["演技", "創作", "技術"]
+ROLES = {"表演者": "表演", "編劇": "創作", "舞台技術": "技術", "全能型學生": "全能"}
+BOARD = [
+    "起點",
+    # 底部：由左往右
+    "資源", "事件", "任務", "空白", "場景", "資源", "事件", "機會", "場景", "任務", "事件", "場景",
+    # 右側：由下往上
+    "空白", "任務", "事件", "資源",
+    # 中段：由右往左
+    "場景", "事件", "任務", "機會", "場景", "資源", "事件", "場景", "機會", "事件", "任務", "場景",
+    # 左側：由下往上
+    "空白", "事件", "資源",
+    # 頂部：由左往右
+    "場景", "機會", "任務", "場景", "事件", "空白", "資源", "場景", "機會", "事件",
+    "終點"
+]
+SCENES = {
+    "表演教室": "用表情和動作呈現一個情境",
+    "劇本創作教室": "想出一個故事，並說出故事開端",
+    "舞蹈教室": "運用肢體動作即興表演",
+    "排練場": "與另一位玩家合作情境",
+    "影視拍攝現場": "面對鏡頭完成一句指定台詞",
+    "化妝間": "說出一場演出最喜歡的妝造",
+    "圖書館": "說出一本關於表演類型的書籍",
+    "學生休息區": "靈感點數 +2",
+    "宿舍": "靈感點數 +2"
+}
+EVENT_CARDS = [
+    ("臨時換角", "演技", -1), ("忘記帶劇本", "靈感", -1), ("排練超時", "移動", -1),
+    ("道具損壞", "支付靈感2，否則技術-1", 0), ("演出服裝出錯", "支付靈感1", 0),
+    ("忘詞危機", "演技", -1), ("老師突然抽考", "創作或演技", -1), ("燈光故障", "技術", -1),
+    ("演員臨時請假", "支付靈感1", 0), ("劇本大修改", "創作", -1), ("觀眾反應冷淡", "分數", -1),
+    ("排練意外順利", "任選能力", 1), ("同學熱心幫忙", "靈感", 2),
+    ("設備突然故障", "技術達3免除，否則支付靈感1", 0), ("臨時加演", "演技及分數", 1)
+]
+TASK_CARDS = [
+    ("即興表演", "演技", 2), ("情緒切換", "演技", 2), ("無聲演出", "演技", 2),
+    ("角色模仿", "演技及靈感", 1), ("台詞挑戰", "演技", 2), ("劇本創作", "創作", 2),
+    ("故事接龍", "創作", 2), ("劇名發想", "創作及靈感", 1), ("角色設定", "創作", 2),
+    ("劇情反轉", "創作", 2), ("改編故事", "創作", 2), ("台詞接龍", "創作及靈感", 1),
+    ("舞台設計", "技術", 2), ("燈光配置", "技術", 2), ("音效設計", "技術", 2),
+    ("道具準備", "技術", 2), ("服裝搭配", "技術及靈感", 1), ("舞台危機", "技術", 2),
+    ("宣傳設計", "創作及技術", 1), ("公演企劃", "技術", 2)
+]
+OPPORTUNITY_CARDS = [
+    ("獲得試鏡機會", "演技", 2), ("名師指導", "任選能力", 2), ("劇本靈感", "創作", 2),
+    ("舞台經驗", "技術及演技", 1), ("演出獲得好評", "分數", 3), ("獲得贊助", "靈感", 3),
+    ("找到好夥伴", "任選能力及靈感", 1), ("排練室空檔", "演技及創作", 1),
+    ("靈感大爆發", "創作", 3), ("設備升級", "技術", 3), ("受邀參加藝術節", "分數及移動", 2),
+    ("臨時救援成功", "任選能力", 2), ("觀眾滿座", "靈感", 3), ("作品入選", "創作及分數", 2),
+    ("站上夢想舞台", "任選兩項能力及分數", 3)
+]
+
+GAMES = {}
+LOCK = RLock()
+
+def public_player(p):
+    return {k: deepcopy(v) for k, v in p.items() if not k.startswith("_")}
+
+def snapshot(g):
+    players = [public_player(p) for p in g["players"]]
+    return {
+        "game_id": g["id"], "version": g["version"], "players": players,
+        "current_index": g["current_index"], "round": g["round"],
+        "game_over": g["game_over"], "log": g["log"][-12:],
+        "board": BOARD, "winner": g.get("winner"),
+        "pending": deepcopy(g.get("pending"))
+    }
+
+def new_game(payload):
+    names = payload.get("names") or ["玩家1", "玩家2"]
+    roles = payload.get("roles") or ["表演者", "編劇"]
+    if not isinstance(names, list) or not 2 <= len(names) <= 4:
+        raise ValueError("玩家人數必須為 2～4 人。")
+    if len(roles) != len(names) or any(r not in ROLES for r in roles):
+        raise ValueError("請為每位玩家選擇有效角色。")
+    clean_names = []
+    for i, name in enumerate(names):
+        name = str(name).strip()[:12] or f"玩家{i+1}"
+        clean_names.append(name)
+    players = []
+    for name, role in zip(clean_names, roles):
+        players.append({
+            "name": name, "role": role, "position": 0,
+            "演技": 1, "創作": 1, "技術": 1, "靈感": 3,
+            "score": 0, "task_count": 0, "finished": False,
+            "first_task": False, "skip_move": False,
+            "claimed_tasks": [], "score_breakdown": {"任務": 0, "演出": 0, "其他": 0, "能力": 0}
+        })
+    return {"id": str(uuid.uuid4()), "version": 0, "players": players,
+            "current_index": 0, "round": 1, "game_over": False, "log": ["遊戲開始！祝各位順利完成畢業公演。"],
+            "pending": None, "winner": None}
+
+def change_ability(p, ability, amount):
+    if ability not in ABILITIES:
+        raise ValueError("能力選擇無效。")
+    p[ability] = max(0, p[ability] + int(amount))
+
+def role_bonus(p, ability):
+    role = ROLES[p["role"]]
+    target = {"表演": "演技", "創作": "創作", "技術": "技術"}.get(role)
+    if target == ability:
+        p[ability] += 1
+    elif role == "全能" and not p["first_task"]:
+        # 全能型學生第一次成功任務時，獲得所選任一能力 +1。
+        p["pending_choice"] = "全能型學生首次任務獎勵：選擇一項能力 +1"
+        p["first_task"] = True
+
+def apply_task(p, card, choice=None, force_success=None):
+    name, category, reward = card
+    if name in p["claimed_tasks"]:
+        return {"type": "task_duplicate", "message": f"「{name}」已領取過獎勵，本次不重複發放。", "card": name}
+    success = bool(force_success) if force_success is not None else random.choice([True, False])
+    if not success:
+        if name == "無聲演出":
+            p["靈感"] += 1
+            return {"type": "task_fail", "message": "挑戰未成功，但「無聲演出」失敗仍獲得靈感 +1。", "card": name}
+        return {"type": "task_fail", "message": f"「{name}」挑戰未成功，沒有獲得獎勵。", "card": name}
+    if category in ("演技", "創作", "技術"):
+        p[category] += reward
+        role_bonus(p, category)
+    elif category == "演技及靈感":
+        p["演技"] += reward; p["靈感"] += 1; role_bonus(p, "演技")
+    elif category == "創作及靈感":
+        p["創作"] += reward; p["靈感"] += 1; role_bonus(p, "創作")
+    elif category == "技術及靈感":
+        p["技術"] += reward; p["靈感"] += 1; role_bonus(p, "技術")
+    elif category == "創作及技術":
+        p["創作"] += 1; p["技術"] += 1; role_bonus(p, "創作")
+    if p.get("pending_choice"):
+        if choice not in ABILITIES:
+            choice = "演技"
+        p[choice] += 1
+        p.pop("pending_choice", None)
+    p["score"] += 2
+    p["score_breakdown"]["任務"] += 2
+    p["task_count"] += 1
+    p["claimed_tasks"].append(name)
+    return {"type": "task_success", "message": f"任務「{name}」完成！能力提升並獲得 2 分。", "card": name, "reward": 2}
+
+def apply_event(p, card, choice=None):
+    name = card[0]
+    msg = f"事件卡：{name}。"
+    if name in ("臨時換角", "忘詞危機"): change_ability(p, "演技", -1)
+    elif name == "忘記帶劇本": p["靈感"] = max(0, p["靈感"] - 1)
+    elif name == "排練超時": p["skip_move"] = True
+    elif name == "道具損壞":
+        if p["靈感"] >= 2: p["靈感"] -= 2
+        else: change_ability(p, "技術", -1)
+    elif name in ("演出服裝出錯", "演員臨時請假"): p["靈感"] = max(0, p["靈感"] - 1)
+    elif name == "老師突然抽考": change_ability(p, choice if choice in ("創作", "演技") else "演技", -1)
+    elif name == "燈光故障": change_ability(p, "技術", -1)
+    elif name == "劇本大修改": change_ability(p, "創作", -1)
+    elif name == "觀眾反應冷淡":
+        p["score"] -= 1; p["score_breakdown"]["其他"] -= 1
+    elif name == "排練意外順利": change_ability(p, choice if choice in ABILITIES else "演技", 1)
+    elif name == "同學熱心幫忙": p["靈感"] += 2
+    elif name == "設備突然故障":
+        if p["技術"] < 3: p["靈感"] = max(0, p["靈感"] - 1)
+        else: msg += "技術達 3，免除效果。"
+    elif name == "臨時加演":
+        p["演技"] += 1; p["score"] += 1; p["score_breakdown"]["其他"] += 1
+    return {"type": "event", "message": msg, "card": name}
+
+def apply_opportunity(p, card, choice=None, second_choice=None):
+    name = card[0]
+    msg = f"機會卡：{name}。"
+    if name == "獲得試鏡機會": p["演技"] += 2
+    elif name == "名師指導": change_ability(p, choice if choice in ABILITIES else "演技", 2)
+    elif name == "劇本靈感": p["創作"] += 2
+    elif name == "舞台經驗": p["技術"] += 1; p["演技"] += 1
+    elif name == "演出獲得好評": p["score"] += 3; p["score_breakdown"]["其他"] += 3
+    elif name == "獲得贊助": p["靈感"] += 3
+    elif name == "找到好夥伴":
+        change_ability(p, choice if choice in ABILITIES else "演技", 1); p["靈感"] += 1
+    elif name == "排練室空檔": p["演技"] += 1; p["創作"] += 1
+    elif name == "靈感大爆發": p["創作"] += 3
+    elif name == "設備升級": p["技術"] += 3
+    elif name == "受邀參加藝術節":
+        p["score"] += 2; p["score_breakdown"]["其他"] += 2
+        p["position"] = min(p["position"] + 2, len(BOARD)-1)
+    elif name == "臨時救援成功": change_ability(p, choice if choice in ABILITIES else "演技", 2)
+    elif name == "觀眾滿座": p["靈感"] += 3
+    elif name == "作品入選": p["創作"] += 2; p["score"] += 2; p["score_breakdown"]["其他"] += 2
+    elif name == "站上夢想舞台":
+        first = choice if choice in ABILITIES else "演技"
+        second = second_choice if second_choice in ABILITIES and second_choice != first else next(a for a in ABILITIES if a != first)
+        p[first] += 1; p[second] += 1
+        p["score"] += 3; p["score_breakdown"]["其他"] += 3
+    return {"type": "opportunity", "message": msg, "card": name}
+
+def resolve_tile(p, choice=None, second_choice=None, force_success=None):
+    tile = BOARD[p["position"]]
+    if tile == "任務":
+        card = random.choice(TASK_CARDS)
+        result = apply_task(p, card, choice, force_success)
+        result["tile"] = tile
+        result["card_type"] = "任務卡"
+        result["card_title"] = card[0]
+        result["card_detail"] = f"挑戰類型：{card[1]}｜獎勵：{card[2]}"
+        return result
+    if tile == "事件":
+        card = random.choice(EVENT_CARDS)
+        result = apply_event(p, card, choice)
+        result["tile"] = tile
+        result["card_type"] = "事件卡"
+        result["card_title"] = card[0]
+        result["card_detail"] = f"事件效果：{card[1]}｜數值：{card[2]}"
+        return result
+    if tile == "機會":
+        card = random.choice(OPPORTUNITY_CARDS)
+        result = apply_opportunity(p, card, choice, second_choice)
+        result["tile"] = tile
+        result["card_type"] = "機會卡"
+        result["card_title"] = card[0]
+        result["card_detail"] = f"機會效果：{card[1]}｜獎勵數值：{card[2]}"
+        return result
+    if tile == "資源":
+        ability = choice if choice in ABILITIES + ["靈感"] else "靈感"
+        p[ability] += 1
+        return {"type": "resource", "message": f"資源格：{ability} +1。", "tile": tile, "ability": ability, "delta": 1}
+    if tile == "場景":
+        scene = random.choice(list(SCENES.items()))
+        if scene[0] in ("學生休息區", "宿舍"):
+            p["靈感"] += 2
+        return {"type": "scene", "message": f"場景：{scene[0]}｜{scene[1]}", "tile": tile,
+                "scene": scene[0], "scene_detail": scene[1],
+                "card_type": "場景效果", "card_title": scene[0], "card_detail": scene[1]}
+    if tile == "終點":
+        p["finished"] = True
+        if not p.get("stage_awarded"):
+            p["score"] += 10
+            p["score_breakdown"]["演出"] += 10
+            p["stage_awarded"] = True
+        return {"type": "stage_show", "message": "畢業公演完成！正式演出獲得 10 分。", "tile": tile, "score": 10}
+    if tile == "空白":
+        return {"type": "empty", "message": "這是一格空白路段，沒有任務、事件或卡牌效果。", "tile": tile}
+    return {"type": "start", "message": "回到起點。", "tile": tile}
+
+def finish_if_needed(g):
+    if all(p["finished"] for p in g["players"]):
+        for p in g["players"]:
+            ability_points = (p["演技"] + p["創作"] + p["技術"]) // 3
+            p["score"] += ability_points
+            p["score_breakdown"]["能力"] = ability_points
+        ordered = sorted(g["players"], key=lambda p: p["score"], reverse=True)
+        high = ordered[0]["score"]
+        g["winner"] = [p["name"] for p in ordered if p["score"] == high]
+        g["game_over"] = True
+        g["log"].append("所有玩家完成畢業公演，遊戲結束！")
+        return
+    # Move clockwise to next unfinished player.
+    n = len(g["players"])
+    for _ in range(n):
+        g["current_index"] = (g["current_index"] + 1) % n
+        if not g["players"][g["current_index"]]["finished"]:
+            break
+    if g["current_index"] == 0:
+        g["round"] += 1
+
+def do_turn(g, payload):
+    if g["game_over"]: raise ValueError("遊戲已結束。")
+    p = g["players"][g["current_index"]]
+    if p["finished"]: raise ValueError("此玩家已完成公演。")
+    dice = random.randint(1, 6)
+    steps = dice
+    if p["skip_move"]:
+        steps = max(0, steps - 1); p["skip_move"] = False
+    old = p["position"]
+    if old in (5, 20) and steps % 2 == 0:
+        steps += 1
+    p["position"] = min(old + steps, len(BOARD)-1)
+    result = resolve_tile(p, payload.get("choice"), payload.get("second_choice"), payload.get("force_success"))
+    result["dice"] = dice
+    result["from"] = old
+    result["to"] = p["position"]
+    g["log"].append(f"{p['name']} 擲出 {dice} 點，移動至第 {p['position']+1} 格「{BOARD[p['position']]}」：{result['message']}")
+    finish_if_needed(g)
+    g["version"] += 1
+    return result
+
+@app.get("/")
+def index():
+    return render_template("index.html")
+
+@app.post("/api/new")
+def api_new():
+    try:
+        g = new_game(request.get_json(silent=True) or {})
+        with LOCK: GAMES[g["id"]] = g
+        return jsonify(snapshot(g))
+    except (ValueError, TypeError) as e:
+        return jsonify({"error": str(e)}), 400
+
+@app.get("/api/state/<game_id>")
+def api_state(game_id):
+    with LOCK:
+        g = GAMES.get(game_id)
+        if not g: return jsonify({"error": "找不到這局遊戲。"}), 404
+        return jsonify(snapshot(g))
+
+@app.post("/api/turn/<game_id>")
+def api_turn(game_id):
+    payload = request.get_json(silent=True) or {}
+    with LOCK:
+        g = GAMES.get(game_id)
+        if not g: return jsonify({"error": "找不到這局遊戲。"}), 404
+        if payload.get("version") != g["version"]:
+            return jsonify({"error": "遊戲狀態已更新，請使用最新畫面再操作。", "state": snapshot(g)}), 409
+        try:
+            result = do_turn(g, payload)
+            return jsonify({"result": result, "state": snapshot(g)})
+        except ValueError as e:
+            return jsonify({"error": str(e), "state": snapshot(g)}), 400
+
+@app.errorhandler(404)
+def not_found(_):
+    return jsonify({"error": "找不到指定資源。"}), 404
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
+
+# PROGRESS.md
+
+## 本階段
+V1.0：完整可玩的網頁遊戲（依使用者指定，本階段完成後停止，不提前進入後續階段）。
+
+## 已完成
+- Flask `app.py`：建立遊戲、取得狀態、擲骰回合 API、回合與分數管理。
+- 保留原始棋盤、角色、事件卡、任務卡、機會卡、特殊場景與能力結算公式。
+- 增加每位玩家的任務名稱去重，避免同一任務重複取得 2 分。
+- 終點格畢業公演 +10 分，並記錄獨立演出分數。
+- 狀態版本檢查，拒絕過時請求。
+- Three.js 基礎黑盒子劇場、30 格棋盤與程序化棋偶。
+- 遊戲 HUD、玩家狀態、得分拆解、事件紀錄、最終排名與重新開局。
+- README、requirements、單元測試。
+
+## 本階段檔案
+- `app.py`
+- `templates/index.html`
+- `requirements.txt`
+- `README.md`
+- `PROGRESS.md`
+- `tests/test_game.py`
+
+## 實際測試結果
+- 已執行 `python -m unittest discover -s tests -v`，結束代碼：0。
+- 詳細輸出見 `TEST_RESULTS.txt`。
+- 本次 6 項自動測試驗證遊戲核心邏輯；測試環境未安裝 Flask，因此未執行 Flask test client／HTTP API 整合測試。
+- 尚未執行 Render 線上部署測試，也尚未執行 Windows Chrome 手動完整一局測試。
+
+## 尚未完成
+- 細緻角色模型與角色專屬道具。
+- 資源代幣飛入 HUD、劇本翻頁蓋章、舞台聚光及排名動畫。
+- 完整五種攝影機模式、自動運鏡與 OrbitControls。
+- 多人連線、持久化儲存與正式部署環境的共享狀態。
+- Windows Chrome 1280×720、390×844 的人工驗收截圖。
+
+## 下一階段建議
+依使用者原定階段順序，先完成 3D 場景與角色細化；收到使用者指示前不繼續開發。
+
+
+## 2026-11-30｜依企劃簡報調整地圖
+
+- 依簡報第 5 頁重新配置 Three.js 場景：改為暖色校園底圖、教學空間建築、周邊樹木、起點至畢業公演的 30 格蜿蜒路線。
+- 加入表演教室、劇本創作室、舞蹈教室、影視拍攝現場、排練場、圖書館、學生休息區、化妝間、宿舍及畢業公演舞台標示。
+- 調整網頁介面為簡報相近的米白、磚紅、綠色與金色系，增加地圖格類型圖例。
+- 保留原 Flask API、卡牌資料、角色能力、計分及回合流程。
+- 自動測試：`python -m pytest -q`，6 項通過。
+- 尚未完成：實際 Windows Chrome 視覺驗收；地圖岔路目前仍需進一步做成真正分支路徑，而非只靠現有線性位置邏輯；格子建築插畫細節仍可再精修。
+
+\n## V1.2 原始地圖圖檔修正（2026-11-30）
+- 地圖底圖改為使用使用者本次上傳的 image(1).png 原圖（565×420），不再使用從 PDF 頁面裁切的圖。
+- 地圖上新增玩家棋子標記與逐格跳動動畫。
+- 每次回合完成後顯示抽到的任務／事件／機會卡名稱及效果；資源格與畢業公演顯示效果視窗。
+- 場景格顯示對應場景名稱及企劃中的挑戰內容，並提供室內空間示意畫面。
+- 注意：目前場景內部為示意式 2D 室內畫面，不是簡報原圖中建築的真實 3D 內部模型。
+- 注意：地圖棋子座標為依圖面格子手動對位；後端仍使用原有線性棋盤與岔路規則，尚未實作真正分支路徑拓樸。
+- 尚未完成 Windows Chrome 實際操作驗收。
+
+\n## V1.4 地圖清晰度與立體棋子（2026-12-03）
+- 保留使用者提供的原始地圖內容，新增 4 倍像素尺寸的放大銳化版本供網頁載入；原始圖片亦保留。
+- 玩家標記改為 CSS 立體公仔造型（頭部、頭髮、身體、手臂、雙腿、底座與陰影），不同玩家有不同服裝色。
+- 沿用原本的逐格移動與跳動動畫，不更動擲骰、卡牌、場景、計分及 Flask 遊戲規則。
+- 放大處理提高輸出像素尺寸與顯示銳利度，但不會憑空恢復低解析度原圖中不存在的細節。
+- 已通過 JavaScript 語法檢查、Python 編譯檢查；尚未在 Windows Chrome 實際視覺驗收。
+
+\n## V1.5 地圖文字觸發與擲骰動畫（2026-12-03）
+- 地圖底圖改為 8 倍像素尺寸的 Lanczos 放大與輕度對比／銳化處理；原始圖保留不變。此為影像放大，不等同重新繪製字體或 AI 超解析，原圖模糊的字仍可能有辨識限制。
+- 新增擲骰視窗：骰子翻滾動畫、顯示實際伺服器擲出的點數、前進步數，之後再播放棋子逐格跳動。
+- 將棋盤觸發類型改為依原始地圖格子上可辨識的文字（任務、事件、資源、機會、場景）設定；空白格不抽卡、不觸發任務或事件。
+- 格子文字的路徑順序是依提供圖片人工對照輸入 BOARD，非遊戲執行時 OCR 辨識；低解析圖片中難辨識或遮蔽的標籤仍需使用者核對。
+- 其他遊戲功能及既有角色／卡牌效果維持。
+- 已通過 JavaScript 語法、Python 編譯及 6 項原有測試；未完成 Windows Chrome 端到端驗收。
+
+## V1.6 修正（2026-12-03）
+- 依企劃簡報第 5 頁的原始高解析度地圖重新擷取地圖圖檔，取代模糊的低解析度上傳圖。
+- 依地圖實際路徑重新整理起點、底部、右側、中段、左側、頂部與終點的格子順序；空白格不觸發卡片或效果。
+- 移除建立遊戲時的玩家隨機洗牌，玩家 1/2 順序與建立遊戲輸入順序一致。
+- 新增擲骰動畫，動畫停止後顯示實際擲骰結果與前進格數，再逐格移動棋子。
+- 更新終點測試位置；遊戲規則測試 6/6 通過，前端 JavaScript 語法檢查通過。
+
+# 戲劇系生存指南｜V1.0
+
+以期中報告與原始 Python 棋盤遊戲為基礎製作的 Flask + Three.js 網頁遊戲。
+
+## V1.0 已包含
+- 2～4 人輪流遊玩、四種角色、30 格棋盤、擲骰移動與岔路判定
+- 原始事件卡、任務卡、機會卡、資源格、場景格效果
+- 任務獎勵每位玩家每種任務名稱只領取一次
+- 抵達終點取得畢業公演 10 分；所有玩家完成後結算能力分數
+- Flask 作為唯一遊戲狀態來源，JSON API 與版本檢查
+- 基礎 Three.js 微縮黑盒劇場場景、角色棋偶、棋盤位置同步
+- 玩家狀態、得分拆解、遊戲紀錄、最終排名與重新開始
+- 桌面與窄螢幕響應式介面
+
+## 本機執行
+Windows 使用者也可以直接雙擊專案資料夾中的 `start_game.bat`，由啟動工具安裝套件並啟動伺服器。啟動後請用 Chrome 開啟 `http://127.0.0.1:5000`，不要直接雙擊 `templates/index.html`。
+
+需要 Python 3.10 以上。
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS / Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python app.py
+```
+瀏覽器開啟 http://127.0.0.1:5000
+
+## 測試
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Render 部署
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn app:app`
+- Runtime: Python
+- 本版本遊戲狀態保存在 Flask 程序記憶體中；重啟服務或多 worker 部署時不保證遊戲局資料持續或共享。正式多人線上部署前應加入 Redis／資料庫與玩家房間機制。
+
+## 規則對照與已知差異
+- 原始程式以「演技、創作、技術」三項能力計算能力分數，公式為三項合計整除 3；靈感不納入能力結算。
+- 原始程式的「靈感」同時被用作資源／數值，V1.0 沿用原始欄位，不另創資源池。
+- 原始程式沒有獨立 `stage_show` 指令；終點格完成畢業公演並加 10 分。V1.0 依此實作。
+- 報告中「任務同一任務只能領取一次 2 分」是新增驗收限制；原始程式沒有去重，V1.0 已增加每位玩家的任務名稱去重。
+- 原始程式的任務成功／失敗為隨機判定；V1.0 預設保留隨機，右側「測試模式：任務挑戰強制成功」僅供驗收流程測試。
+- 原始程式的玩家順序會隨機洗牌；V1.0 保留此設定。
+
+## 尚未完成（依專案階段規劃）
+V1.0 聚焦完整可玩的網頁流程與基礎 3D 場景。尚未實作完整的角色細緻模型、待機／操作動畫、代幣飛行、劇本翻頁蓋章、舞台開幕與排名動畫、五種攝影機模式、自動運鏡、OrbitControls 滑鼠拖曳、音效、完整無障礙操作及正式多人連線持久化。這些留待後續階段，不代表已完成。
+
+Flask>=3.0,<4.0
+gunicorn>=21.2,<24.0
+
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+echo ==========================================
+echo    戲劇系生存指南 - 啟動工具
+echo ==========================================
+echo.
+where py >nul 2>nul
+if %errorlevel%==0 (
+    set "PY=py"
+) else (
+    set "PY=python"
+)
+echo [1/2] 安裝／確認必要套件...
+%PY% -m pip install -r requirements.txt
+if errorlevel 1 (
+    echo.
+    echo 套件安裝失敗。請確認已安裝 Python，並且電腦可以連線網路。
+    pause
+    exit /b 1
+)
+echo.
+echo [2/2] 啟動 Flask 遊戲伺服器...
+echo 啟動後請用 Chrome 開啟 http://127.0.0.1:5000
+echo 請保持此視窗開啟；關閉視窗會停止遊戲伺服器。
+echo.
+%PY% app.py
+echo.
+echo 遊戲伺服器已停止。
+pause
+
+Command: python -m unittest discover -s tests -v
+Exit code: 0
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_ability_score_formula (test_game.GameTests.test_ability_score_formula) ... ok
+test_create_game_initial_state (test_game.GameTests.test_create_game_initial_state) ... ok
+test_invalid_player_count (test_game.GameTests.test_invalid_player_count) ... ok
+test_stage_awarded_once (test_game.GameTests.test_stage_awarded_once) ... ok
+test_task_reward_only_once (test_game.GameTests.test_task_reward_only_once) ... ok
+test_turn_advances_and_version (test_game.GameTests.test_turn_advances_and_version) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
